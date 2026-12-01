@@ -189,8 +189,8 @@ importers:
         specifier: 1.16.123
         version: 1.16.123(eslint@10.16.0)(typescript@6.0.3)
       '@book000/node-utils':
-        specifier: 1.26.54
-        version: 1.26.54
+        specifier: 1.26.55
+        version: 1.26.55
       '@types/node':
         specifier: 26.6.11
         version: 26.6.11
@@ -235,8 +235,8 @@ packages:
     peerDependencies:
       eslint: 10.14.0
 
-  '@book000/node-utils@1.26.54':
-    resolution: {integrity: sha512-K2UYUpzCE5F2pyWCYLksu15J9KQzA+J0dYS3c46Pomu9z7qBSyRPO+YUtcgPa3OV1uRxB2le6xQsT/x66Df0fg==}
+  '@book000/node-utils@1.26.55':
+    resolution: {integrity: sha512-olTTV/F0cqCfPqff/6kncsttBKUKPdbVxeIXHT0Ea+ar9CFp6eAieGz0SWoh87GlbjY7+V1uUfwi86s1UKHAxQ==}
 
   '@cacheable/memory@2.2.0':
     resolution: {integrity: sha512-CTLKqLItRCEixEAewD3/j9DB3/o96gpTPD4eJ1v+DGOlxZRZncRQkGYqqnAGCscYd6RNeXfGeiuCphsPtqyIfQ==}
@@ -2123,7 +2123,7 @@ snapshots:
       - ts-declaration-location
       - typescript
 
-  '@book000/node-utils@1.26.54':
+  '@book000/node-utils@1.26.55':
     dependencies:
       '@sentry/node': 11.20.0
       cycle: 1.0.3
