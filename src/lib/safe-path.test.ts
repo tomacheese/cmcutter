@@ -10,7 +10,7 @@ void test('replaces path separators so one component remains', () => {
 })
 
 void test('replaces NUL and other ASCII control characters', () => {
-  assert.equal(sanitizePathComponent('A\u0000B'), 'A_B')
+  assert.equal(sanitizePathComponent('A\0B'), 'A_B')
   assert.equal(sanitizePathComponent('A\u007FB'), 'A_B')
   assert.equal(sanitizePathComponent('A\nB'), 'A_B')
 })

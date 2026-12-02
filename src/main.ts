@@ -114,7 +114,7 @@ async function main(): Promise<void> {
     jlseProcess.stdout.on('data', (chunk: { toString: () => string }) => {
       const strChunk = chunk.toString().trim()
       if (strChunk.trim().length === 0) return
-      if (strChunk.trim().endsWith('%') || strChunk.trim().endsWith('\r')) {
+      if (strChunk.trimEnd().endsWith('%') || strChunk.trim().endsWith('\r')) {
         process.stdout.write('\r' + strChunk.trim())
       } else {
         logger.info(strChunk.trim())
@@ -123,7 +123,7 @@ async function main(): Promise<void> {
     jlseProcess.stderr.on('data', (chunk: { toString: () => string }) => {
       const strChunk = chunk.toString().trim()
       if (strChunk.trim().length === 0) return
-      if (strChunk.trim().endsWith('%') || strChunk.trim().endsWith('\r')) {
+      if (strChunk.trimEnd().endsWith('%') || strChunk.trim().endsWith('\r')) {
         process.stdout.write('\r' + strChunk.trim())
       } else {
         logger.error(strChunk.trim())
