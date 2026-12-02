@@ -26,8 +26,11 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 function isOutboxEntry(value: unknown): value is OutboxEntry {
-  if (!isRecord(value)) return false
-  if (typeof value.id !== 'string' || typeof value.createdAt !== 'string') {
+  if (
+    !isRecord(value) ||
+    typeof value.id !== 'string' ||
+    typeof value.createdAt !== 'string'
+  ) {
     return false
   }
   const message = value.message
