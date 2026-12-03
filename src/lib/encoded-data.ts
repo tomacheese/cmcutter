@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { randomUUID } from 'node:crypto'
+import { writeJsonAtomicSync } from '@book000/node-utils'
 
 export function readEncodedData(encodedDataPath: string): string[] {
   if (!fs.existsSync(encodedDataPath)) {
@@ -79,44 +79,9 @@ export function assertEncodedDataDirectoryWritable(
   }
 }
 
-function removeTemporaryFile(tempPath: string): void {
-  try {
-    fs.rmSync(tempPath, { force: true })
-  } catch {
-    return
-  }
-}
-
 export function writeEncodedData(
   encodedDataPath: string,
-  entries: string[],
-  writeTemp = (tempPath: string, data: string): void => {
-    fs.writeFileSync(tempPath, data, { flag: 'wx', mode: 0o600 })
-  }
+  entries: string[]
 ): void {
-  const writePath = resolveWritePath(encodedDataPath)
-  let mode: number | undefined
-  try {
-    mode = fs.statSync(writePath).mode & 0o7777
-  } catch (error) {
-    if (!(
-      error instanceof Error &&
-      'code' in error &&
-      error.code === 'ENOENT'
-    )) {
-      throw error
-    }
-  }
-
-  const tempPath = `${writePath}.${randomUUID()}.tmp`
-  try {
-    writeTemp(tempPath, JSON.stringify(entries, null, 2))
-    if (mode !== undefined) {
-      fs.chmodSync(tempPath, mode)
-    }
-    fs.renameSync(tempPath, writePath)
-  } catch (error) {
-    removeTemporaryFile(tempPath)
-    throw error
-  }
+  writeJsonAtomicSync(encodedDataPath, entries, { indent: 2, mode: 0o600 })
 }
