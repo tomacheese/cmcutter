@@ -1,5 +1,5 @@
 import fs from 'node:fs'
-import { Logger } from '@book000/node-utils'
+import { Logger, writeJsonAtomicSync } from '@book000/node-utils'
 import type { DiscordMessageEmbed } from './utlis'
 
 export interface OutboxMessage {
@@ -73,11 +73,8 @@ function readOutbox(outboxPath: string): OutboxEntry[] {
   return entries as OutboxEntry[]
 }
 
-// Rename a temp file into place so a crash never leaves a partial outbox
 function writeOutbox(outboxPath: string, entries: OutboxEntry[]): void {
-  const tempPath = `${outboxPath}.tmp`
-  fs.writeFileSync(tempPath, JSON.stringify(entries, null, 2))
-  fs.renameSync(tempPath, outboxPath)
+  writeJsonAtomicSync(outboxPath, entries, { indent: 2 })
 }
 
 /**
