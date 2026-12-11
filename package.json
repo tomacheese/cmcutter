@@ -7,7 +7,7 @@
     "url": "https://github.com/tomacheese/cmcutter/issues"
   },
   "devDependencies": {
-    "@book000/eslint-config": "1.17.18",
+    "@book000/eslint-config": "1.18.14",
     "@book000/node-utils": "1.27.11",
     "@types/node": "26.6.11",
     "config": "5.0.1",
