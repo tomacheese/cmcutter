@@ -11,7 +11,7 @@
     "@book000/node-utils": "1.27.16",
     "@types/node": "26.6.11",
     "config": "5.0.1",
-    "eslint": "10.16.0",
+    "eslint": "10.17.0",
     "eslint-plugin-unicorn": "80.0.0",
     "npm-run-all2": "9.1.0",
     "prettier": "3.10.2",
