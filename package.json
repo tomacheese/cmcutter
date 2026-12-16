@@ -15,7 +15,7 @@
     "eslint-plugin-unicorn": "80.0.0",
     "npm-run-all2": "9.1.0",
     "prettier": "3.10.2",
-    "tsx": "4.23.15",
+    "tsx": "4.23.16",
     "typescript": "6.0.3"
   },
   "homepage": "https://github.com/tomacheese/cmcutter",
